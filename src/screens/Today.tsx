@@ -8,12 +8,7 @@ import { AddFoodSheet } from '../components/AddFoodSheet'
 import { SaveMealSheet } from '../components/SaveMealSheet'
 import { MicIcon, SayItSheet } from '../components/SayItSheet'
 import { Toast, type ToastState } from '../components/Toast'
-
-const MACROS = [
-  { key: 'protein', target: 'proteinTarget', label: 'Protein' },
-  { key: 'carbs', target: 'carbsTarget', label: 'Carbs' },
-  { key: 'fat', target: 'fatTarget', label: 'Fat' },
-] as const
+import { DaySummary } from '../components/DaySummary'
 
 type SheetState = { meal: MealIndex; entry?: Entry } | null
 
@@ -49,8 +44,6 @@ export function TodayScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
   }
 
   const totals = sumTotals(entries)
-  const left = settings.kcalTarget - totals.kcal
-  const kcalPct = Math.min(100, (totals.kcal / settings.kcalTarget) * 100)
 
   return (
     <>
@@ -70,34 +63,7 @@ export function TodayScreen({ onOpenSettings }: { onOpenSettings: () => void }) 
         </button>
       </header>
 
-      <section className="card summary">
-        <p className="big-number">{fmt(Math.abs(left))}</p>
-        <p className="muted">
-          {left >= 0 ? 'calories left' : 'calories over'} · {fmt(totals.kcal)} of {fmt(settings.kcalTarget)} eaten
-        </p>
-        <div className="bar kcal-bar" aria-hidden="true">
-          <div className="bar-fill" style={{ width: `${kcalPct}%` }} />
-        </div>
-        <div className="macros">
-          {MACROS.map((m) => {
-            const eaten = totals[m.key]
-            const target = settings[m.target]
-            return (
-              <div key={m.key} className="macro">
-                <div className="macro-row">
-                  <span>{m.label}</span>
-                  <span className="muted">
-                    {fmt(eaten)} / {target} g
-                  </span>
-                </div>
-                <div className="bar" role="progressbar" aria-label={m.label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={Math.round(eaten)}>
-                  <div className="bar-fill" style={{ width: `${Math.min(100, (eaten / target) * 100)}%` }} />
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </section>
+      <DaySummary totals={totals} settings={settings} />
 
       {settings.mealNames.map((name, i) => {
         const meal = i as MealIndex
