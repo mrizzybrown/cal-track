@@ -115,7 +115,7 @@ export const DEFAULT_SETTINGS: Settings = {
   carbsTarget: 200,
   fatTarget: 65,
   weightUnit: 'kg',
-  mealNames: ['Breakfast', 'Lunch', 'Dinner', 'Snacks'],
+  mealNames: ['Breakfast', 'Meal 1', 'Meal 2', 'Snacks'],
 }
 
 export class CalTrackDB extends Dexie {
