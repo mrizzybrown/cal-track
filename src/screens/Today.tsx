@@ -6,6 +6,7 @@ import { copyMealFromDay } from '../savedMeals'
 import { localDateKey } from '../units'
 import { AddFoodSheet } from '../components/AddFoodSheet'
 import { SaveMealSheet } from '../components/SaveMealSheet'
+import { MicIcon, SayItSheet } from '../components/SayItSheet'
 import { Toast, type ToastState } from '../components/Toast'
 
 const MACROS = [
@@ -20,12 +21,13 @@ const fmt = (n: number) => Math.round(n).toLocaleString()
 
 const previousHas = (entries: Entry[], meal: MealIndex) => entries.some((e) => e.meal === meal)
 
-export function TodayScreen() {
+export function TodayScreen({ onOpenSettings }: { onOpenSettings: () => void }) {
   const today = localDateKey()
   const [date, setDate] = useState(today)
   const [sheet, setSheet] = useState<SheetState>(null)
   const [saveSheet, setSaveSheet] = useState<{ entries: Entry[]; name: string } | null>(null)
   const [toast, setToast] = useState<ToastState | null>(null)
+  const [sayIt, setSayIt] = useState(false)
   const clearToast = useCallback(() => setToast(null), [])
 
   const settings = useLiveQuery(() => getSettings(), [])
@@ -141,10 +143,13 @@ export function TodayScreen() {
         )
       })}
 
+      <button type="button" className="fab fab-voice" aria-label="Say what you had" onClick={() => setSayIt(true)}>
+        <MicIcon />
+      </button>
       <button
         type="button"
-        className="fab"
-        aria-label="Quick add"
+        className="fab fab-add"
+        aria-label="Add food"
         onClick={() => setSheet({ meal: date === today ? mealForTime() : 3 })}
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -160,6 +165,21 @@ export function TodayScreen() {
           mealNames={settings.mealNames}
           onClose={() => setSheet(null)}
           onLogged={onLogged}
+        />
+      )}
+
+      {sayIt && (
+        <SayItSheet
+          date={date}
+          meal={date === today ? mealForTime() : 3}
+          mealNames={settings.mealNames}
+          autoRecord
+          onClose={() => setSayIt(false)}
+          onLogged={onLogged}
+          onOpenSettings={() => {
+            setSayIt(false)
+            onOpenSettings()
+          }}
         />
       )}
 

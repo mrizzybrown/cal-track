@@ -5,6 +5,7 @@ import { kcalFromMacros, parseTarget } from '../units'
 import { listSavedMeals, mealTotals } from '../savedMeals'
 import { EditSavedMealSheet } from '../components/EditSavedMealSheet'
 import { BackupSection } from '../components/BackupSection'
+import { AiSection } from '../components/AiSection'
 import type { SavedMeal } from '../db'
 
 type TargetKey = 'kcalTarget' | 'proteinTarget' | 'carbsTarget' | 'fatTarget'
@@ -33,6 +34,8 @@ export function SettingsScreen() {
       <header className="screen-header">
         <h1>Settings</h1>
       </header>
+
+      <AiSection />
 
       <h2 className="section-title">Daily targets</h2>
       <section className="card form">
