@@ -1142,3 +1142,191 @@ input[type='date'] {
 .sheet:focus {
   outline: none;
 }
+
+/* Voice logging */
+.fab-add {
+  right: max(calc(var(--space-4) + 72px), calc(50vw - 280px + var(--space-4) + 72px));
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-4) + 6px);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.fab-add svg {
+  width: 22px;
+  height: 22px;
+}
+
+.say-text {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  resize: vertical;
+}
+
+.say-text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.say-mic {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: var(--space-4) auto 0;
+  border: 0;
+  border-radius: 36px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.say-mic svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.say-mic:disabled {
+  opacity: 0.5;
+}
+
+.say-mic.recording {
+  width: 96px;
+  height: 96px;
+  border-radius: 48px;
+  background: var(--danger);
+  animation: say-pulse 1.4s ease-in-out infinite;
+}
+
+.say-stop {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+@keyframes say-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(198, 40, 40, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say-mic.recording {
+    animation: none;
+  }
+}
+
+.say-mic:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.say-recording {
+  padding: var(--space-4) 0;
+}
+
+.say-setup ol {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.3em;
+}
+
+.say-item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.say-item:first-child {
+  border-top: 0;
+}
+
+.say-item-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.say-item-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.say-source {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.say-source.estimate {
+  background: var(--border);
+  color: var(--muted);
+}
+
+.say-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.say-amount input {
+  width: 56px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  text-align: right;
+}
+
+.say-remove {
+  min-height: 32px;
+  padding: 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.field .field-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link-button.inline {
+  min-height: 0;
+  font-size: inherit;
+}
+
+.form .secondary-button {
+  margin-bottom: var(--space-3);
+}

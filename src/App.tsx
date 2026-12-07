@@ -16,7 +16,7 @@ export function App() {
   return (
     <div className="app">
       <main className="screen">
-        {tab === 'today' && <TodayScreen />}
+        {tab === 'today' && <TodayScreen onOpenSettings={() => setTab('settings')} />}
         {tab === 'weight' && <WeightScreen />}
         {tab === 'history' && <HistoryScreen />}
         {tab === 'settings' && <SettingsScreen />}
